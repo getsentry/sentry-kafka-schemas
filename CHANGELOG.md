@@ -1,5 +1,28 @@
 # Changelog and versioning
 
+## 3.0.3
+
+### New Features ✨
+
+- (subscription-results) Add optional routing_hint to result by @pbhandari in [#515](https://github.com/getsentry/sentry-kafka-schemas/pull/515)
+
+### Internal Changes 🔧
+
+#### Deps
+
+- Bump jsonschema to 0.62 by @Stranger6667 and @untitaker in [#514](https://github.com/getsentry/sentry-kafka-schemas/pull/514)
+- Bump setuptools from 83.0.0 to 84.1.0 in /python by @dependabot in [#511](https://github.com/getsentry/sentry-kafka-schemas/pull/511)
+- Bump black from 26.3.1 to 26.10.1 in /python by @dependabot in [#509](https://github.com/getsentry/sentry-kafka-schemas/pull/509)
+- Bump uv to 0.13.5 by @geoffg-sentry with @sentry-junior in [#508](https://github.com/getsentry/sentry-kafka-schemas/pull/508)
+- Bump uv to 0.13.4 by @geoffg-sentry with @sentry-junior in [#506](https://github.com/getsentry/sentry-kafka-schemas/pull/506)
+
+#### Other
+
+- (codeowners) Use combined @getsentry/replay team by @gggritso with @sentry-junior in [#505](https://github.com/getsentry/sentry-kafka-schemas/pull/505)
+- (node) Bump Node to 22.23.4 by @geoffg-sentry with @sentry-junior in [#510](https://github.com/getsentry/sentry-kafka-schemas/pull/510)
+- (release) Show version and forced flag in release run name by @pbhandari with @sentry-junior in [#516](https://github.com/getsentry/sentry-kafka-schemas/pull/516)
+- Migrate to actions/create-github-app-token by @joshuarli and @PHASEONEbig in [#503](https://github.com/getsentry/sentry-kafka-schemas/pull/503)
+
 ## 3.0.2
 
 ### New Features ✨
