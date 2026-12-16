@@ -22,7 +22,7 @@
       "allOf": [{ "$ref": "#/definitions/UUID" }]
     },
     "run_group_id": {
-      "description": "Swarm of related Seer runs this call belongs to",
+      "description": "Run group shared by related Seer runs in the same investigation",
       "allOf": [{ "$ref": "#/definitions/UUID" }]
     },
     "run_id": {
