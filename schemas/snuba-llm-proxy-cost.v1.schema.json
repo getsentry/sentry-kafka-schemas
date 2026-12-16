@@ -17,6 +17,18 @@
       "type": "string",
       "description": "Seer feature that initiated the call (e.g. autofix, issue_detection)"
     },
+    "attribution_id": {
+      "description": "Resource that initiated the work, stable across executions of the same automation",
+      "allOf": [{ "$ref": "#/definitions/UUID" }]
+    },
+    "run_group_id": {
+      "description": "Swarm of related Seer runs this call belongs to",
+      "allOf": [{ "$ref": "#/definitions/UUID" }]
+    },
+    "run_id": {
+      "description": "Individual Seer run that made this call",
+      "allOf": [{ "$ref": "#/definitions/UUID" }]
+    },
     "model": {
       "type": "string",
       "description": "LLM model name (e.g. claude-sonnet-4-6)"
@@ -86,5 +98,14 @@
     "completion_tokens",
     "total_cost_usd"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "definitions": {
+    "UUID": {
+      "type": "string",
+      "description": "Hyphenated UUID. The all-zero UUID represents an unknown identifier.",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+    }
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-07-01T12:00:00.000000Z",
+  "org_id": 1,
+  "project_id": 42,
+  "feature": "automations",
+  "attribution_id": "da701d36-cf95-5ba4-81e8-acf40db79863",
+  "run_group_id": "019f1d8c-ce78-7bb9-a747-edca71a82b29",
+  "run_id": "019f1d8c-de18-73b1-87a1-685c6e1af602",
+  "model": "claude-sonnet-4-6",
+  "prompt_tokens": 1000,
+  "completion_tokens": 200,
+  "total_cost_usd": 0.006,
+  "litellm_call_id": "provider-call-42"
+}
