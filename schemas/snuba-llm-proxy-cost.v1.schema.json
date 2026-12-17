@@ -105,10 +105,19 @@
   "definitions": {
     "UUID": {
       "type": "string",
-      "description": "Hyphenated UUID. The all-zero UUID represents an unknown identifier.",
-      "minLength": 36,
-      "maxLength": 36,
-      "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+      "description": "Compact or hyphenated UUID. The all-zero UUID represents an unknown identifier.",
+      "anyOf": [
+        {
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[0-9a-fA-F]{32}$"
+        },
+        {
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+        }
+      ]
     }
   }
 }
