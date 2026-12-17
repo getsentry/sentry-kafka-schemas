@@ -18,19 +18,16 @@
       "description": "Seer feature that initiated the call (e.g. autofix, issue_detection)"
     },
     "attribution_id": {
-      "description": "Resource that initiated the work, stable across executions of the same automation",
       "type": "string",
-      "allOf": [{ "$ref": "#/definitions/UUID" }]
+      "description": "UUID of the initiating resource, stable across executions of the same automation"
     },
     "run_group_id": {
-      "description": "Run group shared by related Seer runs in the same investigation",
       "type": "string",
-      "allOf": [{ "$ref": "#/definitions/UUID" }]
+      "description": "Run group UUID shared by related Seer runs in the same investigation"
     },
     "run_id": {
-      "description": "Individual Seer run that made this call",
       "type": "string",
-      "allOf": [{ "$ref": "#/definitions/UUID" }]
+      "description": "UUID of the individual Seer run that made this call"
     },
     "model": {
       "type": "string",
@@ -101,23 +98,5 @@
     "completion_tokens",
     "total_cost_usd"
   ],
-  "additionalProperties": false,
-  "definitions": {
-    "UUID": {
-      "type": "string",
-      "description": "Compact or hyphenated UUID. The all-zero UUID represents an unknown identifier.",
-      "anyOf": [
-        {
-          "minLength": 32,
-          "maxLength": 32,
-          "pattern": "^[0-9a-fA-F]{32}$"
-        },
-        {
-          "minLength": 36,
-          "maxLength": 36,
-          "pattern": "^[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
-        }
-      ]
-    }
-  }
+  "additionalProperties": false
 }

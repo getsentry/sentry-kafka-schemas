@@ -87,39 +87,22 @@ def test_llm_proxy_cost_standalone_run() -> None:
 
 
 def test_llm_proxy_cost_id_formats(automation_call: dict[str, object]) -> None:
-    automation_call["attribution_id"] = "Da701D36-cf95-5BA4-81e8-ACf40db79863"
+    automation_call["attribution_id"] = "Da701D36cf955BA481e8ACf40db79863"
+    automation_call["run_group_id"] = "00000000-0000-0000-0000-000000000000"
     automation_call["run_id"] = "019F1d8C-DE18-73b1-87A1-685c6e1af602"
     automation_call["litellm_call_id"] = "provider-call-42"
     _assert_cost_round_trip(automation_call)
 
 
 @pytest.mark.parametrize("field", ATTRIBUTION_FIELDS)
-@pytest.mark.parametrize(
-    "value", ["00000000-0000-0000-0000-000000000000", "Da701D36cf955BA481e8ACf40db79863"]
-)
-def test_llm_proxy_cost_valid_id(
-    automation_call: dict[str, object], field: str, value: str
-) -> None:
-    automation_call[field] = value
+def test_llm_proxy_cost_preserves_string_id(automation_call: dict[str, object], field: str) -> None:
+    automation_call[field] = "opaque-id"
     _assert_cost_round_trip(automation_call)
 
 
 @pytest.mark.parametrize("field", ATTRIBUTION_FIELDS)
-@pytest.mark.parametrize(
-    "value",
-    [
-        None,
-        42,
-        "",
-        "da701d36cf955ba481e8acf40db7986g",
-        "da701d36cf955ba481e8acf40db79863\n",
-        "da701d36cf95-5ba4-81e8-acf40db79863",
-        "da701d3-6cf95-5ba4-81e8-acf40db79863",
-        "da701d36-cf95-5ba4-81e8-acf40db7986g",
-        "da701d36-cf95-5ba4-81e8-acf40db79863\n",
-    ],
-)
-def test_llm_proxy_cost_invalid_id(
+@pytest.mark.parametrize("value", [None, 42])
+def test_llm_proxy_cost_rejects_non_string_id(
     automation_call: dict[str, object], field: str, value: object
 ) -> None:
     automation_call[field] = value
