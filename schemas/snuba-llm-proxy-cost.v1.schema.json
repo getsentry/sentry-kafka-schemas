@@ -17,6 +17,18 @@
       "type": "string",
       "description": "Seer feature that initiated the call (e.g. autofix, issue_detection)"
     },
+    "attribution_id": {
+      "type": "string",
+      "description": "UUID of the initiating resource, stable across executions of the same automation"
+    },
+    "run_group_id": {
+      "type": "string",
+      "description": "Run group UUID shared by related Seer runs in the same investigation"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "UUID of the individual Seer run that made this call"
+    },
     "model": {
       "type": "string",
       "description": "LLM model name (e.g. claude-sonnet-4-6)"
