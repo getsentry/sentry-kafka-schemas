@@ -58,6 +58,7 @@ _TOPIC_SCHEMA = fastjsonschema.compile(
             "Repo": {
                 "enum": [
                     # enumerate all repos here to avoid typos
+                    "getsentry/getsentry",
                     "getsentry/launchpad",
                     "getsentry/objectstore",
                     "getsentry/ops",
