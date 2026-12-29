@@ -97,11 +97,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: astral-sh/setup-uv@884ad927a57e558e7a70b92f2bccf9198a4be546 # v6
-        name: Setup uv
-        with:
-          version: "0.13.5"
-          enable-cache: false
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         name: Checkout sentry-kafka-schemas
         with:
@@ -117,11 +112,18 @@ jobs:
         with:
           repository: getsentry/sentry
           path: sentry
-      - uses: getsentry/action-setup-venv@5a80476d175edf56cb205b08bc58986fa99d1725 # v3.2.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
+          python-version-file: sentry/.python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        name: Setup uv
+        with:
+          version: "0.14.0"
           working-directory: sentry
-          cache-dependency-path: sentry/uv.lock
-          install-cmd: uv sync --frozen --active
+          activate-environment: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --frozen --active
+        working-directory: sentry
       - name: setup sentry
         run: |
           cd sentry
